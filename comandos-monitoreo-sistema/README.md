@@ -1,10 +1,12 @@
-# **Auditoría de accesos y usuarios en GNU/Linux**
+# Auditoría de accesos y usuarios en GNU/Linux
 
 El objetivo de este encuentro es explorar diez comandos que permiten obtener información sobre los accesos a un servidor GNU/Linux, identificar sesiones activas, analizar intentos de autenticación y reconocer usuarios con privilegios administrativos.
 
-## **1. Identificación de usuarios conectados**
+## Comandos de auditoría
 
-```
+### 1. Identificación de usuarios conectados
+
+```bash
 who
 ```
 
@@ -12,15 +14,15 @@ Consulta las sesiones de usuario registradas actualmente en el sistema. Permite 
 
 Otro ejemplo:
 
-```
+```bash
 who -a
 ```
 
 Muestra información adicional sobre sesiones, procesos de inicio de sesión y eventos registrados en `utmp`.
 
-## **2. Actividad de los usuarios conectados**
+### 2. Actividad de los usuarios conectados
 
-```
+```bash
 w -h
 ```
 
@@ -28,15 +30,15 @@ Muestra los usuarios conectados, el origen de sus conexiones, el tiempo de inact
 
 Otro ejemplo:
 
-```
+```bash
 w -i
 ```
 
 Muestra las direcciones IP de las conexiones remotas sin resolver sus nombres de host.
 
-## **3. Historial de inicios de sesión**
+### 3. Historial de inicios de sesión
 
-```
+```bash
 last -n 3
 ```
 
@@ -46,15 +48,15 @@ A diferencia de `who`, permite consultar sesiones que ya finalizaron.
 
 Otro ejemplo:
 
-```
+```bash
 last -i -s today
 ```
 
 Muestra las sesiones registradas durante el día actual, utilizando direcciones IP en lugar de nombres de host.
 
-## **4. Identificación de autenticaciones SSH exitosas**
+### 4. Identificación de autenticaciones SSH exitosas
 
-```
+```bash
 journalctl -u ssh --since today | grep Accepted
 ```
 
@@ -64,15 +66,15 @@ Permite identificar el usuario, la dirección IP de origen y el método de auten
 
 Otro ejemplo:
 
-```
+```bash
 journalctl -u ssh --since "24 hours ago" | grep 'Accepted publickey'
 ```
 
 Identifica las autenticaciones mediante clave pública durante las últimas 24 horas.
 
-## **5. Conteo de intentos fallidos de autenticación**
+### 5. Conteo de intentos fallidos de autenticación
 
-```
+```bash
 journalctl -u ssh --since today | grep -c 'Failed password'
 ```
 
@@ -82,15 +84,15 @@ El parámetro `-c` de `grep` devuelve la cantidad de líneas coincidentes en lug
 
 Otro ejemplo:
 
-```
+```bash
 journalctl -u ssh --since "1 hour ago" | grep -c 'Invalid user'
 ```
 
 Cuenta los registros de intentos de acceso con nombres de usuarios inexistentes o no válidos durante la última hora.
 
-## **6. Identificación de direcciones IP con mayor cantidad de intentos fallidos**
+### 6. Identificación de direcciones IP con mayor cantidad de intentos fallidos
 
-```
+```bash
 sudo journalctl -u ssh --since today \
 | grep 'Failed password' \
 | awk '{print $(NF-3)}' | sort | uniq -c \
@@ -107,7 +109,7 @@ Procesa los registros de autenticación para identificar las tres direcciones IP
 
 Otro ejemplo:
 
-```
+```bash
 sudo journalctl -u ssh --since today \
 | grep 'Failed password' \
 | grep -oP 'from \K\S+' \
@@ -116,9 +118,9 @@ sudo journalctl -u ssh --since today \
 
 Extrae las direcciones IP tomando como referencia la palabra `from`, sin depender de la posición absoluta de los campos.
 
-## **7. Auditoría de comandos ejecutados mediante sudo**
+### 7. Auditoría de comandos ejecutados mediante sudo
 
-```
+```bash
 journalctl _COMM=sudo --since today | grep COMMAND
 ```
 
@@ -128,23 +130,17 @@ Permite obtener información sobre el usuario que solicitó la ejecución, la te
 
 Otro ejemplo:
 
-```
+```bash
 journalctl _COMM=sudo --since today | grep 'USER=root'
 ```
 
 Filtra las operaciones registradas cuyo usuario de destino es `root`.
 
-El comando original tenía un error de sintaxis. `_COMM=sudo` es un filtro sobre un campo del journal y no requiere el parámetro `-u`.&#x20;
+El comando original tenía un error de sintaxis. `_COMM=sudo` es un filtro sobre un campo del journal y no requiere el parámetro `-u`.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.freedesktop.org\&sz=32)
+### 8. Identificación de usuarios pertenecientes al grupo sudo
 
-freedesktop.org
-
-
-
-## **8. Identificación de usuarios pertenecientes al grupo sudo**
-
-```
+```bash
 getent group sudo
 ```
 
@@ -154,15 +150,15 @@ En distribuciones como Debian y Ubuntu, este grupo normalmente concede privilegi
 
 Otro ejemplo:
 
-```
+```bash
 getent group adm
 ```
 
 Identifica los miembros explícitos del grupo `adm`, normalmente asociado al acceso a registros del sistema.
 
-## **9. Identificación de usuarios con shells habilitadas**
+### 9. Identificación de usuarios con shells habilitadas
 
-```
+```bash
 grep -vE 'nologin|false' /etc/passwd | cut -d: -f1
 ```
 
@@ -174,15 +170,15 @@ Esto no implica necesariamente que dichas cuentas tengan permitido autenticarse.
 
 Otro ejemplo:
 
-```
+```bash
 grep -E '/bin/bash$' /etc/passwd
 ```
 
 Identifica las cuentas locales que tienen Bash configurado como shell.
 
-## **10. Auditoría de claves SSH autorizadas**
+### 10. Auditoría de claves SSH autorizadas
 
-```
+```bash
 awk '{print $NF}' ~/.ssh/authorized_keys
 ```
 
@@ -192,8 +188,29 @@ Habitualmente, ese campo corresponde al comentario utilizado para identificar la
 
 Otro ejemplo:
 
-```
+```bash
 ssh-keygen -lf ~/.ssh/authorized_keys
 ```
 
 Muestra las huellas digitales, el tamaño y el tipo de las claves públicas autorizadas, permitiendo identificarlas independientemente de sus comentarios.
+
+## Generación y visualización del reporte
+
+Ejecutar script:
+
+```bash
+sudo bash report.sh
+```
+
+Levantar app para visualizar el reporte:
+
+```bash
+docker run --rm --name nginx-report -p 8080:80 -v "$PWD":/usr/share/nginx/html:ro nginx:alpine
+```
+
+Acceder:
+
+```text
+http://IPSERVIDOR:8080/report.html
+```
+

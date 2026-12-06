@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de auditoría Linux</title>
+    <style>
+        body {
+            background: #111114;
+            color: #eee;
+            font-family: monospace;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #00ff88;
+        }
+
+        h2 {
+            color: #24b9d7;
+            font-size: 18px;
+        }
+
+        section {
+            background: #1a1a1a;
+            border: 1px solid #363636;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Reporte de auditoría Linux</h1>
+
+    <p id="info"></p>
+
+    <div id="report"></div>
+
+    <script>
+        const sections = {
+            who: "Usuarios conectados",
+            w: "Actividad de usuarios",
+            last: "Últimos inicios de sesión",
+            ssh_accepted: "Autenticaciones SSH exitosas",
+            ssh_failed: "Intentos SSH fallidos",
+            ssh_failed_ips: "IP con mayor cantidad de intentos fallidos",
+            sudo_commands: "Comandos ejecutados mediante sudo",
+            sudo_group: "Miembros del grupo sudo",
+            users: "Usuarios con shell habilitada",
+            ssh_keys: "Claves SSH autorizadas"
+        };
+
+        async function loadReport() {
+            try {
+                const response = await fetch("report.json");
+
+                if (!response.ok) {
+                    throw new Error("No se pudo cargar el reporte");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("info").textContent =
+                    `${data.hostname} | ${data.timestamp}`;
+
+                const container = document.getElementById("report");
+
+                container.replaceChildren();
+
+                for (const [key, title] of Object.entries(sections)) {
+                    const section = document.createElement("section");
+                    const heading = document.createElement("h2");
+                    const content = document.createElement("pre");
+
+                    heading.textContent = title;
+
+                    content.textContent = Array.isArray(data[key])
+                        ? data[key].join("\n") || "Sin registros"
+                        : data[key] ?? "Sin registros";
+
+                    section.append(heading, content);
+                    container.appendChild(section);
+                }
+            } catch (error) {
+                document.getElementById("report").textContent = error.message;
+            }
+        }
+
+        loadReport();
+    </script>
+
+</body>
+</html>
