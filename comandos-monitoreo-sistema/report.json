@@ -1,33 +1,51 @@
 {
   "hostname": "priscila",
-  "timestamp": "2026-12-05T21:43:22-03:00",
+  "timestamp": "2026-12-05T22:38:47-03:00",
   "who": [
     "sergio   tty7         2026-12-05 20:46 (:0)",
-    "sergio   pts/1        2026-12-05 21:43"
+    "sergio   pts/4        2026-12-05 22:38"
   ],
   "w": [
-    "sergio            -                20:46   20:25   0.00s  0.05s lightdm --session-child 13 20"
+    "sergio            -                20:46    1:15m  0.00s  0.05s lightdm --session-child 13 20"
   ],
   "last": [
-    "sergio   tty7         :0               Sat Dec  5 20:46    gone - no logout",
-    "reboot   system boot  6.8.0-151-generi Sat Dec  5 20:38   still running",
-    "sergio   pts/1        192.168.18.28    Fri Dec  4 11:35 - 11:36  (00:01)",
+    "ana      pts/5        127.0.0.1        Sat Dec  5 22:21 - 22:22  (00:00)",
+    "pepe     pts/4        127.0.0.1        Sat Dec  5 22:20 - 22:25  (00:05)",
+    "pepe     pts/4        127.0.0.1        Sat Dec  5 22:14 - 22:19  (00:05)",
     "wtmp empieza Sun Nov  1 15:40:04 2026"
   ],
-  "ssh_accepted": [],
-  "ssh_failed": 0,
-  "ssh_failed_ips": [],
+  "ssh_accepted": [
+    "dic 05 22:14:00 priscila sshd[7444]: Accepted password for pepe from 127.0.0.1 port 36370 ssh2",
+    "dic 05 22:20:02 priscila sshd[7642]: Accepted password for pepe from 127.0.0.1 port 54244 ssh2",
+    "dic 05 22:21:52 priscila sshd[7831]: Accepted password for ana from 127.0.0.1 port 40918 ssh2"
+  ],
+  "ssh_failed": 3,
+  "ssh_failed_ips": [
+    "      3 127.0.0.1"
+  ],
   "sudo_commands": [
     "dic 05 21:41:40 priscila sudo[5795]:   sergio : TTY=pts/0 ; PWD=/home/sergio/streamings/261205 - MONITOREO SISTEMAS CON COMANDOS LINUX/linux-commands-and-other-stuffs/comandos-monitoreo-sistema ; USER=root ; COMMAND=/usr/bin/bash report.sh",
     "dic 05 21:42:39 priscila sudo[5875]:   sergio : TTY=pts/0 ; PWD=/home/sergio/streamings/261205 - MONITOREO SISTEMAS CON COMANDOS LINUX/linux-commands-and-other-stuffs/comandos-monitoreo-sistema ; USER=root ; COMMAND=/usr/bin/bash report.sh",
-    "dic 05 21:43:22 priscila sudo[5919]:   sergio : TTY=pts/0 ; PWD=/home/sergio/streamings/261205 - MONITOREO SISTEMAS CON COMANDOS LINUX/linux-commands-and-other-stuffs/comandos-monitoreo-sistema ; USER=root ; COMMAND=/usr/bin/bash report.sh"
+    "dic 05 21:43:22 priscila sudo[5919]:   sergio : TTY=pts/0 ; PWD=/home/sergio/streamings/261205 - MONITOREO SISTEMAS CON COMANDOS LINUX/linux-commands-and-other-stuffs/comandos-monitoreo-sistema ; USER=root ; COMMAND=/usr/bin/bash report.sh",
+    "dic 05 22:08:46 priscila sudo[7180]:   sergio : TTY=pts/2 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/sbin/adduser pepe",
+    "dic 05 22:10:02 priscila sudo[7297]:     pepe : command not allowed ; TTY=pts/2 ; PWD=/home/pepe ; USER=root ; COMMAND=/usr/bin/su -",
+    "dic 05 22:10:05 priscila sudo[7302]:   sergio : TTY=pts/2 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/bin/su -",
+    "dic 05 22:13:23 priscila sudo[7383]:   sergio : TTY=pts/3 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/bin/su - pepe",
+    "dic 05 22:13:34 priscila sudo[7422]:   sergio : TTY=pts/3 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/bin/su - pepe",
+    "dic 05 22:21:36 priscila sudo[7768]:   sergio : TTY=pts/2 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/sbin/adduser ana",
+    "dic 05 22:24:26 priscila sudo[7945]:   sergio : TTY=pts/0 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh --since today",
+    "dic 05 22:24:46 priscila sudo[7970]:   sergio : TTY=pts/0 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh --since today",
+    "dic 05 22:29:25 priscila sudo[8084]:   sergio : TTY=pts/3 ; PWD=/home/sergio ; USER=root ; COMMAND=/usr/sbin/visudo",
+    "dic 05 22:38:47 priscila sudo[8328]:   sergio : TTY=pts/0 ; PWD=/home/sergio/streamings/261205 - MONITOREO SISTEMAS CON COMANDOS LINUX/linux-commands-and-other-stuffs/comandos-monitoreo-sistema ; USER=root ; COMMAND=/usr/bin/bash report.sh"
   ],
   "sudo_group": "sudo:x:27:sergio",
   "users": [
     "root",
     "sync",
     "sergio",
-    "educacionit"
+    "educacionit",
+    "pepe",
+    "ana"
   ],
   "ssh_keys": []
 }
